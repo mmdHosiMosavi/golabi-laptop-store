@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>محصولات ایسر</title>
+    <link
+      rel="shortcut icon"
+      href="./assets/img/amazing-icon.png"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+    <link rel="stylesheet" href="./assets/css/bootstrap.rtl.min.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      @font-face {
+        font-family: "main";
+        src: url("./assets/fonts/Vazirmatn-SemiBold.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "bold";
+        src: url("./assets/fonts/Vazirmatn-ExtraBold.woff2") format("woff2");
+      }
+
+      body {
+        font-family: "main";
+        direction: rtl;
+        background-color: #f5f5f7;
+      }
+      #navigator a {
+        text-decoration: none;
+        color: #333;
+        flex: 1;
+      }
+
+      .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        transition: 0.3s;
+      }
+
+      .nav-item:hover {
+        transform: translateY(-2px);
+      }
+
+      .nav-item img {
+        width: 20px;
+        height: 20px;
+      }
+
+      .nav-item p {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1;
+      }
+
+      .Active {
+        background: #f3f4f6;
+        border-radius: 18px;
+        padding: 6px 16px;
+      }
+
+      .Active img {
+        width: 22px;
+        height: 22px;
+      }
+
+      .Active p {
+        font-size: 11px;
+      }
+      #navigator {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+
+        background: #fff;
+        border-radius: 20px;
+        padding: 7px 0;
+
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        z-index: 999;
+      }
+      .main-logo {
+        width: 50px;
+      }
+      a {
+        text-decoration: none;
+        color: #000;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 15px;
+      }
+      .back-logo {
+        width: 25px;
+      }
+      .product-text {
+        display: inline;
+        font-size: medium;
+        text-align: center;
+      }
+      .search {
+        position: relative;
+        width: 85%;
+        margin: 0 auto;
+      }
+
+      .search__input {
+        width: 100%;
+        height: 46px;
+        border: none;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        padding: 0 50px 0 18px;
+        font-size: 15px;
+        transition: 0.3s;
+      }
+
+      .search__input:focus {
+        outline: none;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .search__input::placeholder {
+        color: #999;
+      }
+
+      .search__button {
+        position: absolute;
+        top: 50%;
+        right: 15px;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+      }
+
+      .search__icon {
+        width: 20px;
+        height: 20px;
+        fill: #888;
+        transition: 0.7s;
+      }
+      .search__icon:hover {
+        fill: #000;
+      }
+      .button {
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        width: 29%;
+        padding: 2% 1%;
+        background-color: #fbfafa;
+        border-radius: 10px;
+        transition: 0.5s;
+      }
+      .button-imp {
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        width: 35%;
+        padding: 2% 1%;
+        font-size: large;
+        background-color: #fbfafa;
+        border-radius: 10px;
+        transition: 0.5s;
+      }
+
+      .button-imp:hover,
+      .button:hover {
+        background-color: #fff;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      }
+      #filter {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 4% 5%;
+      }
+      main {
+        margin: 15px;
+        margin-bottom: 20%;
+      }
+      .product {
+        height: 140px;
+        background: #ffffff;
+        width: 100%;
+        margin: 20px 0;
+        border-radius: 18px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.002);
+        transition: 0.5s;
+        display: flex;
+        align-items: flex-start;
+        position: relative;
+        padding-left: 2%;
+      }
+      .product:hover {
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+      }
+      .product-image {
+        height: 130px;
+        padding: 5px 15px;
+        transition: 0.6s;
+      }
+      .product-image:hover {
+        transform: scale(1.03);
+      }
+
+      .info {
+        margin-top: 5%;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .info h6 {
+        margin: 0 0 10px;
+        font-size: 14px;
+        color: #030303;
+        transition: 0.3s;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+        overflow: hidden;
+      }
+      .info h6:hover {
+        color: #000;
+      }
+
+      .info p,
+      .info p span {
+        margin: 0 0 10px;
+        font-size: 9px;
+        color: #666;
+        transition: 0.3s;
+      }
+      .info p:hover,
+      .info p span:hover {
+        color: #363636;
+        transform: scale(1.005);
+      }
+
+      .info span {
+        color: #000000;
+        font-family: "bold";
+        font-size: 15px;
+        transition: 0.3s;
+      }
+      .info span:hover {
+        color: #040404;
+        transform: scale(1.01);
+      }
+      .product button {
+        height: 40px;
+        width: auto;
+      }
+      .product button img {
+        width: 100%;
+        height: 100%;
+        transition: 0.5s;
+      }
+      .button-box {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 10%;
+      }
+      .circle {
+        height: 10px;
+      }
+      .margin {
+        margin-right: 5px !important;
+      }
+      img.toman {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        display: inline;
+      }
+      @media (max-width: 371px) {
+        .info h6 {
+          margin: 0 0 10px;
+          font-size: 12px;
+        }
+
+        .info p,
+        .info p span {
+          margin: 0 0 10px;
+          font-size: 8px;
+          color: #666;
+        }
+
+        .info span {
+          font-size: 13px;
+        }
+        .product button {
+          height: 34px;
+          width: 40px;
+        }
+        .product-image {
+          height: 130px;
+          padding: 20px 15px;
+        }
+        .info {
+          margin-top: 8%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="navigator">
+      <a href="#">
+        <div class="nav-item">
+          <img src="./assets/img/cart.svg" alt="" />
+          <p>سبد خرید</p>
+        </div>
+      </a>
+      <a href="./all-products.html">
+        <div class="nav-item Active">
+          <img src="./assets/img/laptop.svg" alt="" />
+          <p>محصولات</p>
+        </div>
+      </a>
+      <a href="./index.html">
+        <div class="nav-item">
+          <img src="./assets/img/house.svg" alt="" />
+          <p>خانه</p>
+        </div>
+      </a>
+    </div>
+    <header>
+      <a href="#">
+        <img class="main-logo" src="./assets/img/main.webp" alt="logo" />
+      </a>
+      <h2 class="product-text">همه محصولات</h2>
+      <a href="./index.html">
+        <img class="back-logo" src="./assets/img/caret-left.svg" alt="" />
+      </a>
+    </header>
+    <div class="search">
+      <button class="search__button">
+        <svg class="search__icon" viewBox="0 0 24 24">
+          <path
+            d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"
+          />
+        </svg>
+      </button>
+
+      <input type="text" class="search__input" placeholder="جستجوی لپتاپ..." />
+    </div>
+    <div id="filter">
+      <button class="button-imp">
+        <img src="./assets/img/sort-up.svg" alt="" />
+        <p style="display: inline; font-size: small">مرتب سازی</p>
+      </button>
+      <button class="button">
+        <img src="./assets/img/funnel.svg" alt="" />
+        <p style="display: inline; font-size: small">فیلتر</p>
+      </button>
+      <button class="button">
+        <img src="./assets/img/tag.svg" alt="" />
+        <p style="display: inline; font-size: small">برند</p>
+      </button>
+    </div>
+    <main id="main"></main>
+  </body>
+  <script>
+    function formatPrice(price) {
+      return Number(price).toLocaleString("fa-IR");
+    }
+
+    const endPoint = "./assets/js/data.json";
+
+    const request = new XMLHttpRequest();
+
+    request.onload = () => {
+      // TODO get data from response
+      if (request.status != 200 || request.readyState != 4) {
+        alert("connot connect to the server.");
+        return;
+      }
+      const products = JSON.parse(request.responseText);
+
+      for (let i = 0; i < products.length; i++) {
+        if (products[i].brand === "Acer") {
+          
+          const card = document.createElement("div");
+          card.className = "product";
+          main.appendChild(card);
+
+          const img = document.createElement("img");
+          img.src = `${products[i].img}`;
+          img.className = "product-image";
+          card.appendChild(img);
+
+          const info = document.createElement("div");
+          info.className = "info";
+          card.appendChild(info);
+
+          const h6 = document.createElement("h6");
+          h6.innerHTML = products[i].shortName;
+          info.appendChild(h6);
+
+          const detail = document.createElement("p");
+          detail.innerHTML =
+            products[i].cpu + " | " + products[i].gpu + " | " + products[i].ram;
+          info.appendChild(detail);
+
+          const p = document.createElement("p");
+          info.appendChild(p);
+
+          const circle = document.createElement("img");
+          circle.src = "./assets/img/green-circle.svg";
+          circle.className = "circle";
+          p.appendChild(circle);
+
+          const available = document.createElement("span");
+          available.className = "margin";
+          available.innerHTML = "موجود";
+          p.appendChild(available);
+
+          const price = document.createElement("span");
+          price.innerHTML = formatPrice(products[i].price);
+          info.appendChild(price);
+
+          const toman = document.createElement("span");
+          price.appendChild(toman);
+
+          const tomanImg = document.createElement("img");
+          tomanImg.src = "./assets/img/toman.svg";
+          tomanImg.className = "toman margin";
+          toman.appendChild(tomanImg);
+
+          const addToCartBtn = document.createElement("div");
+          addToCartBtn.className = "button-box";
+          card.appendChild(addToCartBtn);
+
+          const btn = document.createElement("button");
+          btn.className = "btn btn-dark";
+          addToCartBtn.appendChild(btn);
+
+          const addCart = document.createElement("img");
+          addCart.src = "./assets/img/add-to-cart.svg";
+          btn.appendChild(addCart);
+        }
+      }
+    };
+
+    // 3
+    request.open("GET", endPoint);
+
+    request.send();
+  </script>
+</html>

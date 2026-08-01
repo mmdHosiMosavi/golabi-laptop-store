@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fa-IR">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>محصولات</title>
+    <title>همه محصولات</title>
     <link
       rel="shortcut icon"
       href="./assets/img/amazing-icon.png"
@@ -281,6 +281,18 @@
         justify-content: center;
         margin-right: 10%;
       }
+      .circle {
+        height: 10px;
+      }
+      .margin{
+        margin-right: 5px !important;
+      }
+       img.toman {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        display: inline;
+      }
       @media (max-width: 371px) {
         .info h6 {
           margin: 0 0 10px;
@@ -366,136 +378,92 @@
         <p style="display: inline; font-size: small">برند</p>
       </button>
     </div>
-    <main>
-      <div class="product">
-        <img class="product-image" src="./assets/img/laptop01.webp" alt="" />
-
-        <div class="info">
-          <h6>Asus Vivobook 15</h6>
-          <p>Core 7 150U <span>|</span> 16GB <span>|</span> 1TB SSD</p>
-
-          <p>
-            <img
-              style="height: 10px"
-              src="./assets/img/green-circle.svg"
-              alt=""
-            />
-            موجود
-          </p>
-
-          <span>۱۰۱,۸۰۰,۰۰۰ تومان</span>
-        </div>
-
-        <div class="button-box">
-          <button type="button" class="btn btn-dark">
-            <img src="./assets/img/add-to-cart.svg" alt="" />
-          </button>
-        </div>
-      </div>
-
-      <div class="product">
-        <img class="product-image" src="./assets/img/laptop02.webp" alt="" />
-
-        <div class="info">
-          <h6>Lenovo IdeaPad 1</h6>
-          <p>Core i3 1215U <span>|</span> 8GB <span>|</span> 512GB SSD</p>
-
-          <p>
-            <img
-              style="height: 10px"
-              src="./assets/img/green-circle.svg"
-              alt=""
-            />
-            موجود
-          </p>
-
-          <span>۳۴,۹۰۰,۰۰۰ تومان</span>
-        </div>
-
-        <div class="button-box">
-          <button type="button" class="btn btn-dark">
-            <img src="./assets/img/add-to-cart.svg" alt="" />
-          </button>
-        </div>
-      </div>
-
-      <div class="product">
-        <img class="product-image" src="./assets/img/laptop03.webp" alt="" />
-
-        <div class="info">
-          <h6>Lenovo IdeaPad Slim 3</h6>
-          <p>Core i5 13420H <span>|</span> 16GB <span>|</span> 512GB SSD</p>
-
-          <p>
-            <img
-              style="height: 10px"
-              src="./assets/img/green-circle.svg"
-              alt=""
-            />
-            موجود
-          </p>
-
-          <span>۵۲,۸۰۰,۰۰۰ تومان</span>
-        </div>
-
-        <div class="button-box">
-          <button type="button" class="btn btn-dark">
-            <img src="./assets/img/add-to-cart.svg" alt="" />
-          </button>
-        </div>
-      </div>
-
-      <div class="product">
-        <img class="product-image" src="./assets/img/laptop04.webp" alt="" />
-
-        <div class="info">
-          <h6>Asus Vivobook 15</h6>
-          <p>Core i5 1335U <span>|</span> 16GB <span>|</span> 512GB SSD</p>
-
-          <p>
-            <img
-              style="height: 10px"
-              src="./assets/img/green-circle.svg"
-              alt=""
-            />
-            موجود
-          </p>
-
-          <span>۴۷,۵۰۰,۰۰۰ تومان</span>
-        </div>
-
-        <div class="button-box">
-          <button type="button" class="btn btn-dark">
-            <img src="./assets/img/add-to-cart.svg" alt="" />
-          </button>
-        </div>
-      </div>
-
-      <div class="product">
-        <img class="product-image" src="./assets/img/laptop05.webp" alt="" />
-
-        <div class="info">
-          <h6>Dell Vostro 3530</h6>
-          <p>Core i7 1355U <span>|</span> 16GB <span>|</span> 512GB SSD</p>
-
-          <p>
-            <img
-              style="height: 10px"
-              src="./assets/img/green-circle.svg"
-              alt=""
-            />
-            موجود
-          </p>
-
-          <span>۵۸,۹۰۰,۰۰۰ تومان</span>
-        </div>
-
-        <div class="button-box">
-          <button type="button" class="btn btn-dark">
-            <img src="./assets/img/add-to-cart.svg" alt="" />
-          </button>
-        </div>
-      </div>
-    </main>
+    <main id="main"></main>
   </body>
+  <script>
+    function formatPrice(price) {
+      return Number(price).toLocaleString("fa-IR");
+    }
+
+    const endPoint = "./assets/js/data.json";
+
+    const request = new XMLHttpRequest();
+
+    request.onload = () => {
+      // TODO get data from response
+      if (request.status != 200 || request.readyState != 4) {
+        alert("connot connect to the server.");
+        return;
+      }
+      const products = JSON.parse(request.responseText);
+      console.log(products);
+
+      for (let i = 0; i < products.length; i++) {
+        const card = document.createElement("div");
+        card.className = "product";
+        main.appendChild(card);
+
+        const img = document.createElement("img");
+        img.src = `${products[i].img}`;
+        img.className = "product-image";
+        card.appendChild(img);
+
+        const info = document.createElement("div");
+        info.className = "info";
+        card.appendChild(info);
+
+        const h6 = document.createElement("h6");
+        h6.innerHTML = products[i].shortName;
+        info.appendChild(h6);
+
+        const detail = document.createElement("p");
+        detail.innerHTML =
+          products[i].cpu + " | " + products[i].gpu + " | " + products[i].ram;
+        info.appendChild(detail);
+
+        const p = document.createElement("p");
+        info.appendChild(p);
+
+        const circle = document.createElement("img");
+        circle.src = "./assets/img/green-circle.svg";
+        circle.className = "circle";
+        p.appendChild(circle);
+
+        const available = document.createElement("span");
+        available.className = "margin";
+        available.innerHTML = "موجود";
+        p.appendChild(available);
+
+        const price = document.createElement("span");
+        price.innerHTML = formatPrice(products[i].price);
+        info.appendChild(price)
+
+        const toman = document.createElement("span")
+        price.appendChild(toman)
+
+        const tomanImg = document.createElement("img");
+        tomanImg.src = "./assets/img/toman.svg";
+        tomanImg.className = "toman margin";
+        toman.appendChild(tomanImg);
+
+
+        const addToCartBtn = document.createElement("div");
+        addToCartBtn.className = "button-box";
+        card.appendChild(addToCartBtn);
+
+        const btn = document.createElement("button");
+        btn.className = "btn btn-dark";
+        addToCartBtn.appendChild(btn);
+
+        const addCart = document.createElement("img");
+        addCart.src = "./assets/img/add-to-cart.svg";
+        btn.appendChild(addCart);
+      }
+    };
+
+    // 3
+    request.open("GET", endPoint);
+
+    request.send();
+  </script>
 </html>
