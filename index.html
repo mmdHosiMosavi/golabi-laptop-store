@@ -307,15 +307,19 @@
         transform: scale(1.05);
       }
 
+      .product {
+        position: relative;
+      }
+
       .price-box {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin: 15px 10px;
-        position: fixed;
-        bottom: 5px;
-        left: 0;
-        right: 0;
       }
       .arrow {
         width: 100px;
@@ -480,6 +484,9 @@
           margin-right: 7%;
         }
       }
+      .div {
+        margin: 15px;
+      }
     </style>
   </head>
   <body>
@@ -617,7 +624,7 @@
     </div>
     <main>
       <div class="swiper mySwiper">
-        <div class="swiper-wrapper">
+        <div id="swiper" class="swiper-wrapper">
           <div style="margin: 0 12px" class="swiper-slide product-link">
             <a href="./all-products.html">
               <img src="./assets/img/amazing.png" alt="" />
@@ -653,68 +660,105 @@
   <script src="./assets/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
   <script>
-    let main = "";
-    fetch("./assets/js/data.json")
-      .then((res) => res.json())
-      .then((products) => {
-        const wrapper = document.querySelector(".swiper-wrapper");
-        function formatPrice(price) {
-          return Number(price).toLocaleString("fa-IR");
-        }
-        products.slice(12, 20).forEach((product) => {
-          main += `
+    function formatPrice(price) {
+      return Number(price).toLocaleString("fa-IR");
+    }
 
-<div class="swiper-slide product">
+    const endPoint = "./assets/js/data.json";
 
-<img src="${product.img}" alt="">
+    const request = new XMLHttpRequest();
 
+    request.onload = () => {
+      // TODO get data from response
+      if (request.status != 200 || request.readyState != 4) {
+        alert("connot connect to the server.");
+        return;
+      }
+      const products = JSON.parse(request.responseText);
 
-<strong>
-<p class="product-name">
-${product.name}
-</p>
-</strong>
+      for (let i = 20; i < products.length; i++) {
+        const swiper = document.getElementById("swiper");
 
+        const slider = document.createElement("div");
+        slider.className = "swiper-slide product";
+        swiper.appendChild(slider);
 
-<div style="margin:15px">
+        const img = document.createElement("img");
+        img.src = `${products[i].img}`;
+        slider.appendChild(img);
 
-<div class="price-box">
-  <span class="price">${formatPrice(product.price)} <span><img class="toman" src="./assets/img/toman.svg" alt="" /></span></span>
-    
+        const strong = document.createElement("strong");
+        slider.appendChild(strong);
 
+        const p = document.createElement("p");
+        p.className = "product-name";
+        p.innerHTML = products[i].name;
+        strong.appendChild(p);
 
-  <button class="btn btn-secondary buton">
-    <img class="bag-icon" src="./assets/img/bag-plus.svg" alt="">
-  </button>
-</div>
+        const div = document.createElement("div");
+        div.className = "div";
+        slider.appendChild(div);
 
+        const priceBox = document.createElement("div");
+        priceBox.className = "price-box";
+        div.appendChild(priceBox);
 
+        const price = document.createElement("span");
+        price.className = "product-name";
+        price.innerHTML = formatPrice(products[i].price);
+        priceBox.appendChild(price);
 
-</div>
+        const toman = document.createElement("span");
+        price.appendChild(toman);
 
-</div>
+        const tImg = document.createElement("img");
+        tImg.src = "./assets/img/toman.svg";
+        tImg.className = "toman";
+        toman.appendChild(tImg);
 
+        const btn = document.createElement("button");
+        btn.className = "btn btn-secondary buton";
+        priceBox.appendChild(btn);
 
-`;
+        btn.addEventListener("click", () => {
+          let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+          const existingProduct = cart.find(
+            (item) => item.id === products[i].id,
+          );
+
+          if (existingProduct) {
+            existingProduct.quantity++;
+            alert("به تعداد کالا ها  اضافه شد");
+          } else {
+            cart.push({
+              id: products[i].id,
+              quantity: 1,
+            });
+            alert("به سبد خرید اضافه شد");
+          }
+
+          localStorage.setItem("cart", JSON.stringify(cart));
+
+          console.log(cart);
         });
-        main += `
 
-      <div class="swiper-slide">
-            <a class="arrow" href="./all-products.html">
-              <img src="./assets/img/arrow-left-circle.svg" alt="" />
-              <p class="show-all" style="color: #0d0c0c;">
-                مشاهده همه
-              </p>
-            </a>
-          </div>
-`;
-        wrapper.innerHTML += main;
+        const bagIcon = document.createElement("img");
+        bagIcon.className = "bag-icon";
+        bagIcon.src = "./assets/img/bag-plus.svg";
+        btn.appendChild(bagIcon);
+      }
+    };
 
-        new Swiper(".mySwiper", {
-          slidesPerView: "auto",
-          spaceBetween: 4,
-          freeMode: true,
-        });
-      });
+    // 3
+    request.open("GET", endPoint);
+
+    request.send();
+
+    new Swiper(".mySwiper", {
+      slidesPerView: "auto",
+      spaceBetween: 4,
+      freeMode: true,
+    });
   </script>
 </html>

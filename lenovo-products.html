@@ -77,6 +77,9 @@
       .Active p {
         font-size: 11px;
       }
+      .badge-bg {
+        background-color: rgba(136, 136, 136, 0.8);
+      }
       #navigator {
         position: fixed;
         left: 10px;
@@ -220,7 +223,7 @@
       }
 
       .info {
-        margin-top: 5%;
+        height: 100%;
         flex: 1;
         display: flex;
         flex-direction: column;
@@ -252,7 +255,6 @@
       .info p:hover,
       .info p span:hover {
         color: #363636;
-        transform: scale(1.005);
       }
 
       .info span {
@@ -263,7 +265,6 @@
       }
       .info span:hover {
         color: #040404;
-        transform: scale(1.01);
       }
       .product button {
         height: 40px;
@@ -331,16 +332,17 @@
           <p>سبد خرید</p>
         </div>
       </a>
-      <a href="./all-products.html">
-        <div class="nav-item Active">
-          <img src="./assets/img/laptop.svg" alt="" />
-          <p>محصولات</p>
-        </div>
-      </a>
+      
       <a href="./index.html">
         <div class="nav-item">
           <img src="./assets/img/house.svg" alt="" />
           <p>خانه</p>
+        </div>
+      </a>
+      <a href="./all-products.html">
+        <div class="nav-item Active">
+          <img src="./assets/img/laptop.svg" alt="" />
+          <p>محصولات</p>
         </div>
       </a>
     </div>
@@ -453,6 +455,29 @@
           const btn = document.createElement("button");
           btn.className = "btn btn-dark";
           addToCartBtn.appendChild(btn);
+
+          btn.addEventListener("click", () => {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            const existingProduct = cart.find(
+              (item) => item.id === products[i].id,
+            );
+
+            if (existingProduct) {
+              existingProduct.quantity++;
+              alert("به تعداد کالا ها  اضافه شد");
+            } else {
+              cart.push({
+                id: products[i].id,
+                quantity: 1,
+              });
+              alert("به سبد خرید اضافه شد");
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            console.log(cart);
+          });
 
           const addCart = document.createElement("img");
           addCart.src = "./assets/img/add-to-cart.svg";
