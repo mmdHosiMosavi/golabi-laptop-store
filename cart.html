@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="fa-IR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سبد خرید</title>
+    <link
+      rel="shortcut icon"
+      href="./assets/img/amazing-icon.png"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+    <link rel="stylesheet" href="./assets/css/bootstrap.rtl.min.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      @font-face {
+        font-family: "main";
+        src: url("./assets/fonts/Vazirmatn-SemiBold.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "bold";
+        src: url("./assets/fonts/Vazirmatn-ExtraBold.woff2") format("woff2");
+      }
+
+      body {
+        font-family: "main";
+        direction: rtl;
+        padding-bottom: 100px;
+        background-color: #f5f5f7;
+      }
+      #navigator a {
+        text-decoration: none;
+        color: #333;
+        flex: 1;
+      }
+
+      .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        transition: 0.3s;
+      }
+
+      .nav-item:hover {
+        transform: translateY(-2px);
+      }
+
+      .nav-item img {
+        width: 20px;
+        height: 20px;
+      }
+
+      .nav-item p {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1;
+      }
+
+      .Active {
+        background: #f3f4f6;
+        border-radius: 18px;
+        padding: 6px 16px;
+      }
+
+      .Active img {
+        width: 22px;
+        height: 22px;
+      }
+
+      .Active p {
+        font-size: 11px;
+      }
+      .badge-bg {
+        background-color: rgba(136, 136, 136, 0.8);
+      }
+      #navigator {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+
+        background: #fff;
+        border-radius: 20px;
+        padding: 7px 0;
+
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        z-index: 999;
+      }
+      .main-logo {
+        width: 50px;
+      }
+      a {
+        text-decoration: none;
+        color: #000;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 15px;
+        background-color: #fbfafa;
+        box-shadow: 0 0 35px 0 rgba(0, 0, 0, 0.02);
+      }
+      .back-logo {
+        width: 25px;
+      }
+      .product-text {
+        display: inline;
+        font-size: medium;
+        text-align: center;
+      }
+      .search {
+        position: relative;
+        width: 85%;
+        margin: 0 auto;
+      }
+
+      .search__input {
+        width: 100%;
+        height: 46px;
+        border: none;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        padding: 0 50px 0 18px;
+        font-size: 15px;
+        transition: 0.3s;
+      }
+
+      .search__input:focus {
+        outline: none;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .search__input::placeholder {
+        color: #999;
+      }
+
+      .search__button {
+        position: absolute;
+        top: 50%;
+        right: 15px;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+      }
+
+      .search__icon {
+        width: 20px;
+        height: 20px;
+        fill: #888;
+        transition: 0.7s;
+      }
+      .search__icon:hover {
+        fill: #000;
+      }
+      .button {
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        width: 29%;
+        padding: 2% 1%;
+        background-color: #fbfafa;
+        border-radius: 10px;
+        transition: 0.5s;
+      }
+      .button-imp {
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        width: 35%;
+        padding: 2% 1%;
+        font-size: large;
+        background-color: #fbfafa;
+        border-radius: 10px;
+        transition: 0.5s;
+      }
+
+      .button-imp:hover,
+      .button:hover {
+        background-color: #fff;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      }
+      #filter {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 4% 5%;
+      }
+      main {
+        margin: 15px;
+      }
+      .product {
+        height: 140px;
+        background: #ffffff;
+        width: 100%;
+        margin: 20px 0;
+        border-radius: 18px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.002);
+        transition: 0.5s;
+        display: flex;
+        align-items: flex-start;
+        position: relative;
+        padding-left: 2%;
+      }
+      .product:hover {
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+      }
+      .product-image {
+        height: 130px;
+        padding: 5px 15px;
+        transition: 0.6s;
+      }
+      .product-image:hover {
+        transform: scale(1.03);
+      }
+
+      .info {
+        height: 100%;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .info h6 {
+        margin: 0 0 10px;
+        font-size: 14px;
+        color: #030303;
+        transition: 0.3s;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+        overflow: hidden;
+      }
+      .info h6:hover {
+        color: #000;
+      }
+
+      .info p,
+      .info p span {
+        margin: 0 0 10px;
+        font-size: 9px;
+        color: #666;
+        transition: 0.3s;
+      }
+      .info p:hover,
+      .info p span:hover {
+        color: #363636;
+      }
+
+      .info span {
+        color: #000000;
+        font-family: "bold";
+        font-size: 15px;
+        transition: 0.3s;
+      }
+      .info span:hover {
+        color: #040404;
+      }
+      .product button {
+        height: 40px;
+        width: auto;
+      }
+      .product button img {
+        width: 100%;
+        height: 100%;
+        transition: 0.5s;
+      }
+      .button-box {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 10%;
+      }
+      .circle {
+        height: 10px;
+      }
+      .margin {
+        margin-right: 5px !important;
+      }
+      img.toman {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        display: inline;
+      }
+      @media (max-width: 371px) {
+        .info h6 {
+          margin: 0 0 10px;
+          font-size: 12px;
+        }
+
+        .info p,
+        .info p span {
+          margin: 0 0 10px;
+          font-size: 8px;
+          color: #666;
+        }
+
+        .info span {
+          font-size: 13px;
+        }
+        .product button {
+          height: 34px;
+          width: 40px;
+        }
+        .product-image {
+          height: 130px;
+          padding: 20px 15px;
+        }
+        .info {
+          margin-top: 8%;
+        }
+      }
+      @media (min-width: 1000px) {
+        .product {
+          height: 180px;
+        }
+        .product button {
+          height: 45px;
+          width: auto;
+        }
+        .product-image {
+          height: 170px;
+          padding: 5px 15px;
+        }
+        .info h6 {
+          font-size: 20px;
+        }
+        .info span {
+          font-size: 22px;
+        }
+        img.toman {
+          width: 25px;
+          height: 25px;
+        }
+        .info p,
+        .info p span {
+          font-size: 12px;
+        }
+      }
+      .quantity-stepper {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100px;
+        height: 40px;
+        border: 1px solid #8f8e8e;
+        border-radius: 8px;
+      }
+
+      .quantity-stepper button {
+        border: none;
+        background: transparent;
+        width: 32px;
+        height: 100%;
+        cursor: pointer;
+        font-size: 20px;
+      }
+
+      .quantity-stepper span {
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="navigator">
+      <a href="#">
+        <div class="nav-item Active">
+          <img src="./assets/img/cart.svg" alt="" />
+          <p>سبد خرید</p>
+        </div>
+      </a>
+
+      <a href="./index.html">
+        <div class="nav-item">
+          <img src="./assets/img/house.svg" alt="" />
+          <p>خانه</p>
+        </div>
+      </a>
+      <a href="./all-products.html">
+        <div class="nav-item">
+          <img src="./assets/img/laptop.svg" alt="" />
+          <p>محصولات</p>
+        </div>
+      </a>
+    </div>
+    <header>
+      <a href="#">
+        <img class="main-logo" src="./assets/img/main.webp" alt="logo" />
+      </a>
+      <h2 class="product-text">سبد خرید</h2>
+      <a href="./index.html">
+        <img class="back-logo" src="./assets/img/caret-left.svg" alt="" />
+      </a>
+    </header>
+
+    <main id="main"></main>
+    <div
+      class="position-fixed start-50 translate-middle-x"
+      style="z-index: 10000; bottom: 10%"
+    >
+      <div
+        id="liveToast"
+        class="toast align-items-center text-white bg-success border-0"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="d-flex">
+          <div class="toast-body">محصول به سبد خرید اضافه شد</div>
+
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+          ></button>
+        </div>
+      </div>
+    </div>
+    <script src="./assets/js/bootstrap.bundle.min.js"></script>
+  </body>
+  <script>
+    function formatPrice(price) {
+      return Number(price).toLocaleString("fa-IR");
+    }
+
+    const endPoint = "./assets/js/data.json";
+
+    const request = new XMLHttpRequest();
+
+    request.onload = () => {
+      // TODO get data from response
+      if (request.status != 200 || request.readyState != 4) {
+        alert("connot connect to the server.");
+        return;
+      }
+      const products = JSON.parse(request.responseText);
+
+      for (let i = 0; i < products.length; i++) {
+        if (products[i].brand === "Lenovo") {
+          const card = document.createElement("div");
+          card.className = "product";
+          main.appendChild(card);
+
+          const img = document.createElement("img");
+          img.src = `${products[i].img}`;
+          img.className = "product-image";
+          card.appendChild(img);
+
+          const info = document.createElement("div");
+          info.className = "info";
+          card.appendChild(info);
+
+          const h6 = document.createElement("h6");
+          h6.innerHTML = products[i].shortName;
+          info.appendChild(h6);
+
+          const detail = document.createElement("p");
+          detail.innerHTML =
+            products[i].cpu + " | " + products[i].gpu + " | " + products[i].ram;
+          info.appendChild(detail);
+
+          const p = document.createElement("p");
+          info.appendChild(p);
+
+          const circle = document.createElement("img");
+          circle.src = "./assets/img/green-circle.svg";
+          circle.className = "circle";
+          p.appendChild(circle);
+
+          const available = document.createElement("span");
+          available.className = "margin";
+          available.innerHTML = "موجود";
+          p.appendChild(available);
+
+          const price = document.createElement("span");
+          price.innerHTML = formatPrice(products[i].price);
+          info.appendChild(price);
+
+          const toman = document.createElement("span");
+          price.appendChild(toman);
+
+          const tomanImg = document.createElement("img");
+          tomanImg.src = "./assets/img/toman.svg";
+          tomanImg.className = "toman margin";
+          toman.appendChild(tomanImg);
+
+          const addToCartBtn = document.createElement("div");
+          addToCartBtn.className = "button-box";
+          card.appendChild(addToCartBtn);
+
+          const quantityStepper = document.createElement("div");
+          quantityStepper.className = "quantity-stepper";
+          addToCartBtn.appendChild(quantityStepper);
+
+          const plusBtn = document.createElement("button");
+          plusBtn.innerHTML = "+";
+          quantityStepper.appendChild(plusBtn);
+
+          const quantity = document.createElement("span");
+          quantity.innerHTML = "5";
+          quantityStepper.appendChild(quantity);
+
+          const negBtn = document.createElement("button");
+          negBtn.innerHTML = "-";
+          quantityStepper.appendChild(negBtn);
+        }
+      }
+    };
+
+    // 3
+    request.open("GET", endPoint);
+
+    request.send();
+  </script>
+</html>
